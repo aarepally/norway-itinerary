@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bergen → Gothenburg · June 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --paper-2:#FCFBF7;
+    --ink:#14262E;
+    --ink-soft:#42585F;
+    --ink-faint:#7C8C91;
+    --fjord:#2E5B6E;
+    --fjord-deep:#173742;
+    --mist:#DBE6E8;
+    --water:#E4EDEE;
+    --line:#DCD8CC;
+    --line-soft:#E8E4DA;
+    --sun:#C26B36;
+    --sun-soft:#E7B07C;
+    --sun-wash:#F4E4D3;
+    --pine:#3D6B50;
+    --pine-soft:#CFE0D2;
+    --maxw:1080px;
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:"Schibsted Grotesk",system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    font-size:16px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+
+  /* ============ shared type ============ */
+  .eyebrow{
+    font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--fjord);display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--sun);display:inline-block;}
+  .serif-num{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:-.01em;}
+
+  /* ============ HERO ============ */
+  .hero{
+    background:var(--fjord-deep);
+    color:#EAF1F1;
+    padding:64px 0 0;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 85% -10%, rgba(226,167,114,.20), transparent 55%);
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;}
+  .hero-flag{
+    font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sun-soft);
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-flag span{color:#9FB6BB;font-weight:500;}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(48px,8.5vw,116px);line-height:.92;letter-spacing:-.015em;
+    margin:34px 0 0;color:#FBFAF5;
+  }
+  .hero h1 em{font-style:italic;color:var(--sun-soft);}
+  .hero-sub{
+    margin:26px 0 0;max-width:640px;font-size:18px;color:#C2D2D5;line-height:1.6;
+  }
+  .hero-route{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin:38px 0 0;
+    font-size:15px;font-weight:600;letter-spacing:.02em;
+  }
+  .hero-route .city{color:#FBFAF5;display:inline-flex;align-items:center;gap:9px;}
+  .hero-route .dot{width:8px;height:8px;border-radius:50%;background:var(--sun);}
+  .hero-route .leg{display:inline-flex;align-items:center;gap:8px;color:#84A0A6;font-weight:500;font-size:13px;}
+  .hero-route .leg svg{display:block;}
+  .hero-route .arrow{color:#476772;}
+
+  .facts{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:54px;border-top:1px solid rgba(255,255,255,.14);
+  }
+  .fact{padding:24px 24px 30px 0;border-right:1px solid rgba(255,255,255,.1);}
+  .fact:last-child{border-right:none;}
+  .fact .k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#7E989E;font-weight:600;}
+  .fact .v{font-family:var(--serif);font-size:34px;line-height:1;margin-top:12px;color:#FBFAF5;}
+  .fact .v small{font-size:15px;font-family:var(--sans);color:#A9BEC2;font-weight:500;}
+
+  /* daylight banner */
+  .daylight{
+    margin-top:40px;
+    background:linear-gradient(100deg,var(--sun) 0%,#A9551F 100%);
+    color:#FFF7EE;border-radius:2px;
+    display:flex;align-items:center;gap:30px;flex-wrap:wrap;
+    padding:26px 34px;position:relative;overflow:hidden;
+    transform:translateY(40px);
+  }
+  .daylight .sun-ico{flex:none;}
+  .daylight .big{font-family:var(--serif);font-size:52px;line-height:.9;white-space:nowrap;flex:none;}
+  .daylight .txt{font-size:15px;line-height:1.45;max-width:560px;}
+  .daylight .txt b{color:#fff;}
+
+  /* ============ section frame ============ */
+  section.panel{padding:96px 0;}
+  .sec-head{margin-bottom:48px;max-width:680px;}
+  .sec-head h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,52px);
+    line-height:1.02;letter-spacing:-.01em;margin:16px 0 0;color:var(--ink);
+  }
+  .sec-head p{margin-top:14px;color:var(--ink-soft);font-size:16.5px;max-width:600px;}
+
+  /* ============ MAP PANEL ============ */
+  .map-panel{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .map-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .map-fig{
+    background:var(--water);border:1px solid var(--line);border-radius:3px;
+    padding:18px;position:relative;
+  }
+  .map-fig svg{width:100%;height:auto;display:block;}
+  .map-scale{
+    position:absolute;left:26px;bottom:22px;font-size:11px;color:var(--ink-faint);
+    letter-spacing:.04em;display:flex;align-items:center;gap:8px;
+  }
+  .map-scale .bar{width:54px;height:5px;border:1px solid var(--ink-faint);border-top:none;}
+
+  .legs{display:flex;flex-direction:column;gap:18px;}
+  .leg-card{
+    border:1px solid var(--line);border-radius:3px;background:var(--paper-2);
+    padding:22px 24px;display:flex;gap:20px;align-items:flex-start;
+    transition:border-color .2s, transform .2s;
+  }
+  .leg-card:hover{border-color:var(--fjord);transform:translateX(3px);}
+  .leg-badge{
+    flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--mist);color:var(--fjord-deep);
+  }
+  .leg-badge.train{background:var(--sun-wash);color:var(--sun);}
+  .leg-body{flex:1;}
+  .leg-body .mode{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;}
+  .leg-body h3{font-size:18px;font-weight:700;margin:5px 0 0;letter-spacing:-.01em;}
+  .leg-body .dur{font-family:var(--serif);font-size:22px;color:var(--fjord);margin-top:2px;}
+  .leg-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px;line-height:1.5;}
+  .leg-body .book{font-size:12.5px;color:var(--ink-faint);margin-top:8px;}
+  .leg-body .book b{color:var(--fjord);font-weight:600;}
+
+  /* ============ TIMELINE ============ */
+  .tl{position:relative;}
+  .tl-spine{position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--line);}
+  .tl-inner{margin-left:0;}
+
+  .seg{position:relative;padding-left:54px;}
+  .seg + .seg{margin-top:8px;}
+  .seg-marker{
+    position:absolute;left:-9px;top:2px;width:20px;height:20px;border-radius:50%;
+    background:var(--fjord);border:4px solid var(--paper);z-index:2;
+  }
+  .seg-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px;}
+  .seg-head .place{font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink);}
+  .seg-head .country{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-faint);}
+  .seg-head .nights{font-size:13px;color:var(--fjord);font-weight:600;}
+
+  .day{
+    position:relative;padding:26px 0 30px;border-bottom:1px solid var(--line-soft);
+  }
+  .seg:last-child .day:last-child{border-bottom:none;}
+  .day-top{display:flex;align-items:flex-start;gap:18px;margin-bottom:16px;}
+  .day-no{
+    flex:none;font-family:var(--serif);font-size:40px;line-height:.8;color:var(--sun);
+    min-width:58px;
+  }
+  .day-no small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:8px;line-height:1.3;}
+  .day-title{font-size:21px;font-weight:700;letter-spacing:-.01em;padding-top:4px;}
+  .day-title .pin{
+    display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--fjord);background:var(--mist);padding:3px 9px;border-radius:2px;margin-left:10px;
+    vertical-align:middle;
+  }
+  .day-title .pin.hike{color:var(--pine);background:var(--pine-soft);}
+  .day-title .pin.move{color:var(--sun);background:var(--sun-wash);}
+
+  .rows{display:grid;grid-template-columns:118px 1fr;gap:2px 20px;margin-left:76px;}
+  .rows .when{
+    font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--fjord);text-transform:uppercase;
+    padding:9px 0;border-top:1px solid var(--line-soft);
+  }
+  .rows .what{font-size:14.5px;color:var(--ink-soft);padding:9px 0;border-top:1px solid var(--line-soft);line-height:1.5;}
+  .rows .what b{color:var(--ink);font-weight:600;}
+  .rows .when:first-child,.rows .what:nth-child(2){border-top:none;}
+
+  .day-meta{margin-left:76px;margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    font-size:13px;padding:8px 13px;border-radius:2px;border:1px solid var(--line);
+    background:var(--paper-2);display:inline-flex;gap:9px;align-items:center;color:var(--ink-soft);
+  }
+  .chip .lab{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-faint);}
+  .chip.dine{border-color:var(--sun-soft);background:var(--sun-wash);color:#7A3F17;}
+  .chip.dine .lab{color:var(--sun);}
+  .chip.stay .lab{color:var(--fjord);}
+
+  /* transit connector between segments */
+  .transit{
+    position:relative;padding:18px 0 18px 54px;margin:6px 0;
+  }
+  .transit .ico{
+    position:absolute;left:-7px;top:18px;width:16px;height:16px;border-radius:50%;
+    background:var(--paper);border:2px dashed var(--sun);z-index:2;
+  }
+  .transit-card{
+    display:inline-flex;align-items:center;gap:14px;background:var(--sun-wash);
+    border-left:3px solid var(--sun);padding:12px 18px;border-radius:2px;
+    font-size:13.5px;color:#7A3F17;
+  }
+  .transit-card b{color:#5C2F11;font-weight:700;}
+  .transit-card .dur{font-family:var(--serif);font-size:18px;color:var(--sun);}
+
+  /* ============ HIKES ============ */
+  .hikes-panel{background:var(--fjord-deep);color:#EAF1F1;}
+  .hikes-panel .sec-head h2{color:#FBFAF5;}
+  .hikes-panel .sec-head p{color:#AEC2C5;}
+  .hikes-panel .eyebrow{color:var(--sun-soft);}
+  .hikes-panel .eyebrow::before{background:var(--sun-soft);}
+  .hike-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.12);border-radius:3px;overflow:hidden;}
+  .hike{background:var(--fjord-deep);padding:32px 30px;position:relative;}
+  .hike .hno{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun-soft);font-weight:600;}
+  .hike h3{font-size:23px;font-weight:700;margin:10px 0 4px;letter-spacing:-.01em;color:#FBFAF5;}
+  .hike .loc{font-size:13px;color:#9FB6BB;}
+  .hike .stats{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:22px;}
+  .hike .stat{min-width:70px;}
+  .hike .stat .n{font-family:var(--serif);font-size:25px;line-height:1;color:#FBFAF5;white-space:nowrap;}
+  .hike .stat .l{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7E989E;margin-top:7px;font-weight:600;}
+  .hike .note{margin-top:22px;font-size:13.5px;color:#B9CACD;line-height:1.5;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;}
+
+  /* ============ BUDGET ============ */
+  .budget-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start;}
+  .btable{width:100%;border-collapse:collapse;}
+  .btable td,.btable th{text-align:left;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
+  .btable th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;}
+  .btable td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;}
+  .btable .cat{color:var(--ink-soft);}
+  .btable tr.total td{border-bottom:none;border-top:2px solid var(--ink);font-weight:700;font-size:17px;color:var(--ink);padding-top:18px;}
+  .btable tr.total .big{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--sun);}
+  .bnote{background:var(--paper-2);border:1px solid var(--line);border-radius:3px;padding:26px 28px;font-size:14.5px;color:var(--ink-soft);line-height:1.6;}
+  .bnote h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--fjord);margin-bottom:12px;}
+  .bnote b{color:var(--ink);font-weight:600;}
+
+  /* ============ CHECKLIST / FOOTER ============ */
+  .foot{background:var(--fjord-deep);color:#D8E3E4;padding:90px 0 60px;}
+  .foot .eyebrow{color:var(--sun-soft);}
+  .foot .eyebrow::before{background:var(--sun-soft);}
+  .foot h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.5vw,46px);color:#FBFAF5;margin:16px 0 40px;}
+  .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 44px;}
+  .check{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);}
+  .check .box{flex:none;width:18px;height:18px;border:1.5px solid var(--sun-soft);border-radius:3px;margin-top:3px;}
+  .check .ct{font-size:14.5px;line-height:1.45;}
+  .check .ct b{color:#FBFAF5;font-weight:600;}
+  .check .ct span{color:#9FB6BB;}
+  .foot-end{margin-top:56px;padding-top:30px;border-top:1px solid rgba(255,255,255,.14);
+    display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;}
+  .foot-end .sig{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--sun-soft);}
+  .foot-end .meta{font-size:12.5px;color:#7E989E;letter-spacing:.04em;}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:880px){
+    .wrap{padding:0 24px;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+    .fact:nth-child(2n){border-right:none;}
+    .map-grid,.budget-grid{grid-template-columns:1fr;gap:36px;}
+    .hike-grid{grid-template-columns:1fr;}
+    .rows{margin-left:0;grid-template-columns:96px 1fr;}
+    .day-meta{margin-left:0;}
+    .check-grid{grid-template-columns:1fr;}
+    .daylight .big{font-size:42px;}
+  }
+  @media(max-width:520px){
+    .facts{grid-template-columns:1fr 1fr;}
+    .day-top{gap:12px;}
+    .day-no{font-size:32px;min-width:46px;}
+    .rows{grid-template-columns:1fr;gap:0;}
+    .rows .when{padding-bottom:0;border-top:1px solid var(--line-soft);}
+    .rows .what{padding-top:2px;border-top:none;}
+    .rows .when:first-child{border-top:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero" data-screen-label="Hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="hero-flag">Norway <span>→</span> Sweden <span>·</span> Couple <span>·</span> Intermediate hikers</div>
+      <div class="hero-flag" style="color:#9FB6BB;">June 10 – 17, 2026</div>
+    </div>
+
+    <h1>Bergen to<br /><em>Gothenburg</em></h1>
+    <p class="hero-sub">A point-to-point hiking, ferry &amp; train journey down the Scandinavian coast — fly in to Bergen, sail south to Stavanger, ride the rails through Oslo, and cross into Sweden. No rental car required.</p>
+
+    <div class="hero-route">
+      <span class="city"><span class="dot"></span>Bergen</span>
+      <span class="leg">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 7c1.5 0 1.5 1.5 3 1.5S6.5 7 8 7s1.5 1.5 3 1.5S12.5 7 14 7" stroke="#84A0A6" stroke-width="1.3" stroke-linecap="round"/><path d="M2 4.5h9l1.5-2.5" stroke="#84A0A6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ferry · 5.5h
+      </span>
+      <span class="arrow">→</span>
+      <span class="city"><span class="dot"></span>Stavanger</span>
+      <span class="leg">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="2.5" y="1.5" width="11" height="7" rx="1.5" stroke="#84A0A6" stroke-width="1.3"/><path d="M4 10l1.5-1.5M12 10l-1.5-1.5" stroke="#84A0A6" stroke-width="1.3" stroke-linecap="round"/></svg>
+        train · 8h
+      </span>
+      <span class="arrow">→</span>
+      <span class="city"><span class="dot"></span>Oslo</span>
+      <span class="leg">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="2.5" y="1.5" width="11" height="7" rx="1.5" stroke="#84A0A6" stroke-width="1.3"/><path d="M4 10l1.5-1.5M12 10l-1.5-1.5" stroke="#84A0A6" stroke-width="1.3" stroke-linecap="round"/></svg>
+        train · 4h40
+      </span>
+      <span class="arrow">→</span>
+      <span class="city"><span class="dot"></span>Gothenburg</span>
+    </div>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="k">Duration</div>
+        <div class="v">8 <small>days · 7 nights</small></div>
+      </div>
+      <div class="fact">
+        <div class="k">Fly in / out</div>
+        <div class="v" style="font-size:30px;">BGO <small>→</small> GOT</div>
+      </div>
+      <div class="fact">
+        <div class="k">Major hikes</div>
+        <div class="v">4 <small>+ local trails</small></div>
+      </div>
+      <div class="fact">
+        <div class="k">Budget / day</div>
+        <div class="v">$300<small>–450 · for two</small></div>
+      </div>
+    </div>
+
+    <div class="daylight reveal">
+      <svg class="sun-ico" width="58" height="58" viewBox="0 0 58 58" fill="none">
+        <circle cx="29" cy="29" r="11" stroke="#FFF1E2" stroke-width="2"/>
+        <g stroke="#FFF1E2" stroke-width="2" stroke-linecap="round">
+          <path d="M29 6v6M29 46v6M6 29h6M46 29h6M12.8 12.8l4.2 4.2M41 41l4.2 4.2M45.2 12.8L41 17M17 41l-4.2 4.2"/>
+        </g>
+      </svg>
+      <div class="big">~19.5 hrs</div>
+      <div class="txt"><b>Near-midnight sun.</b> June gives roughly 19.5 hours of daylight in Norway and ~18 in Sweden. Evening hikes are completely viable — sunset barely arrives before midnight.</div>
+    </div>
+  </div>
+  <div style="height:40px;"></div>
+</header>
+
+<!-- ============================ ROUTE MAP ============================ -->
+<section class="panel map-panel" data-screen-label="Route map">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Route at a glance</div>
+      <h2>Three cities, two countries,<br />zero rental cars</h2>
+      <p>The whole journey runs on scenic ferry and rail connections — every city on the route is walkable and well served by public transit.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-fig reveal">
+        <svg viewBox="0 0 600 660" role="img" aria-label="Stylised map of the route from Bergen south to Stavanger, east to Oslo, then south to Gothenburg">
+          <!-- landmass -->
+          <path d="M60 70
+                   C120 40 210 50 250 30
+                   C310 5 420 20 470 60
+                   C540 115 560 210 545 300
+                   C535 370 560 440 540 520
+                   C520 600 430 645 340 620
+                   C300 608 270 628 230 610
+                   C150 575 120 520 150 470
+                   C175 428 120 410 105 360
+                   C92 318 140 300 120 255
+                   C104 218 60 210 70 160
+                   C75 132 40 95 60 70 Z"
+                fill="#EAF0E9" stroke="#CBD8CC" stroke-width="1.5"/>
+          <!-- fjord inlets (west coast detail) -->
+          <path d="M70 160 C110 168 130 150 150 175 C128 195 95 188 78 205 Z" fill="#E4EDEE"/>
+          <path d="M105 360 C150 350 170 372 150 392 C120 388 100 400 92 380 Z" fill="#E4EDEE"/>
+          <path d="M150 470 C190 466 210 488 188 506 C158 500 138 500 132 484 Z" fill="#E4EDEE"/>
+
+          <!-- subtle border NO/SE -->
+          <path d="M392 96 C405 200 430 320 470 470 C495 545 470 600 455 622" stroke="#CBD8CC" stroke-width="1.2" stroke-dasharray="2 7" fill="none" opacity=".8"/>
+          <text x="300" y="120" font-family="Schibsted Grotesk" font-size="13" font-weight="600" letter-spacing="3" fill="#9DAE9F">NORWAY</text>
+          <text x="488" y="430" font-family="Schibsted Grotesk" font-size="13" font-weight="600" letter-spacing="3" fill="#9DAE9F" transform="rotate(90 488 430)">SWEDEN</text>
+
+          <!-- ROUTE LINES -->
+          <!-- ferry: Bergen -> Stavanger (wavy dashed) -->
+          <path d="M91 133 C70 200 110 300 117 372" stroke="#C26B36" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/>
+          <!-- train: Stavanger -> Oslo -->
+          <path d="M117 372 C200 330 320 250 432 214" stroke="#2E5B6E" stroke-width="2.5" fill="none"/>
+          <!-- train: Oslo -> Gothenburg -->
+          <path d="M432 214 C470 330 500 470 508 560" stroke="#2E5B6E" stroke-width="2.5" fill="none"/>
+
+          <!-- leg labels -->
+          <g font-family="Schibsted Grotesk" font-size="12.5" font-weight="600">
+            <g transform="translate(40 250)">
+              <rect x="-6" y="-15" width="92" height="36" rx="3" fill="#FCFBF7" stroke="#E2D7C9"/>
+              <text x="6" y="-1" fill="#C26B36">⛴ Ferry</text>
+              <text x="6" y="15" fill="#7C8C91" font-weight="500" font-size="11.5">~5.5 hours</text>
+            </g>
+            <g transform="translate(250 248)">
+              <rect x="-6" y="-15" width="94" height="36" rx="3" fill="#FCFBF7" stroke="#D6E0E2"/>
+              <text x="6" y="-1" fill="#2E5B6E">🚆 Train</text>
+              <text x="6" y="15" fill="#7C8C91" font-weight="500" font-size="11.5">~7.5–8 hrs</text>
+            </g>
+            <g transform="translate(512 400)">
+              <rect x="-6" y="-15" width="90" height="36" rx="3" fill="#FCFBF7" stroke="#D6E0E2"/>
+              <text x="6" y="-1" fill="#2E5B6E">🚆 Train</text>
+              <text x="6" y="15" fill="#7C8C91" font-weight="500" font-size="11.5">~4h 40m</text>
+            </g>
+          </g>
+
+          <!-- NODES -->
+          <g font-family="Schibsted Grotesk">
+            <!-- Bergen -->
+            <circle cx="91" cy="133" r="8" fill="#173742"/><circle cx="91" cy="133" r="14" fill="none" stroke="#173742" stroke-width="1.2" opacity=".4"/>
+            <text x="106" y="129" font-size="17" font-weight="700" fill="#14262E">Bergen</text>
+            <text x="106" y="146" font-size="11.5" fill="#7C8C91">Start · BGO airport</text>
+            <!-- Stavanger -->
+            <circle cx="117" cy="372" r="8" fill="#173742"/><circle cx="117" cy="372" r="14" fill="none" stroke="#173742" stroke-width="1.2" opacity=".4"/>
+            <text x="132" y="368" font-size="17" font-weight="700" fill="#14262E">Stavanger</text>
+            <text x="132" y="385" font-size="11.5" fill="#7C8C91">Preikestolen base</text>
+            <!-- Oslo -->
+            <circle cx="432" cy="214" r="8" fill="#173742"/><circle cx="432" cy="214" r="14" fill="none" stroke="#173742" stroke-width="1.2" opacity=".4"/>
+            <text x="447" y="210" font-size="17" font-weight="700" fill="#14262E">Oslo</text>
+            <text x="447" y="227" font-size="11.5" fill="#7C8C91">Capital · Nordmarka</text>
+            <!-- Gothenburg -->
+            <circle cx="508" cy="560" r="8" fill="#C26B36"/><circle cx="508" cy="560" r="14" fill="none" stroke="#C26B36" stroke-width="1.2" opacity=".5"/>
+            <text x="523" y="556" font-size="17" font-weight="700" fill="#14262E">Gothenburg</text>
+            <text x="523" y="573" font-size="11.5" fill="#7C8C91">Finish · GOT airport</text>
+          </g>
+        </svg>
+        <div class="map-scale"><span class="bar"></span>stylised — not to scale</div>
+      </div>
+
+      <div class="legs">
+        <div class="leg-card reveal">
+          <div class="leg-badge">
+            <svg width="24" height="20" viewBox="0 0 24 20" fill="none"><path d="M2 13c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2" stroke="#173742" stroke-width="1.6" stroke-linecap="round"/><path d="M4 9.5h13l2-4" stroke="#173742" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 5.5V3h3" stroke="#173742" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="leg-body">
+            <div class="mode">Leg 01 · Ferry</div>
+            <h3>Bergen → Stavanger</h3>
+            <div class="dur">~5.5 hours</div>
+            <p>Fjord Line aboard MS Stavangerfjord / Bergensfjord — green-gas powered. Recommended ~14:00 departure, ~19:30 arrival. Onboard restaurant, bar &amp; cabins; scenic coastal sailing.</p>
+            <div class="book">Book at <b>fjordline.com</b> — well in advance for June.</div>
+          </div>
+        </div>
+        <div class="leg-card reveal">
+          <div class="leg-badge train">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="4" y="2.5" width="14" height="13" rx="3" stroke="#C26B36" stroke-width="1.6"/><path d="M4 9h14" stroke="#C26B36" stroke-width="1.6"/><circle cx="8" cy="12" r="1" fill="#C26B36"/><circle cx="14" cy="12" r="1" fill="#C26B36"/><path d="M6 16l-2 3M16 16l2 3" stroke="#C26B36" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="leg-body">
+            <div class="mode">Leg 02 · Train</div>
+            <h3>Stavanger → Oslo</h3>
+            <div class="dur">~7.5–8 hours</div>
+            <p>The Sørlandet Line — one of Norway's great rail journeys through coastal heathland and pine forest. Early train (~07:30) arrives mid-afternoon. Night train (~23:40) also available.</p>
+            <div class="book">Operated by Go-Ahead Nordic · book at <b>vy.no</b></div>
+          </div>
+        </div>
+        <div class="leg-card reveal">
+          <div class="leg-badge train">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="4" y="2.5" width="14" height="13" rx="3" stroke="#C26B36" stroke-width="1.6"/><path d="M4 9h14" stroke="#C26B36" stroke-width="1.6"/><circle cx="8" cy="12" r="1" fill="#C26B36"/><circle cx="14" cy="12" r="1" fill="#C26B36"/><path d="M6 16l-2 3M16 16l2 3" stroke="#C26B36" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="leg-body">
+            <div class="mode">Leg 03 · Train · International</div>
+            <h3>Oslo → Gothenburg</h3>
+            <div class="dur">~4 hours 40 min</div>
+            <p>Direct international train via Halden, crossing into Sweden along the west coast. Multiple daily departures from Oslo S. Consider a Eurail Scandinavia Pass for the combined legs.</p>
+            <div class="book">Vy + SJ · book at <b>vy.no</b> or <b>sj.se</b> (≤90 days ahead)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TIMELINE ============================ -->
+<section class="panel" data-screen-label="Day-by-day timeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Day by day</div>
+      <h2>The journey, hour by hour</h2>
+      <p>Eight days following the coast south — mountain mornings, ferry afternoons, and long bright Nordic evenings.</p>
+    </div>
+
+    <div class="tl">
+      <div class="tl-spine"></div>
+      <div class="tl-inner" id="tl-inner">
+        <!-- segments injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HIKES ============================ -->
+<section class="panel hikes-panel" data-screen-label="Hike summary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Hike summary</div>
+      <h2>Four walks, one bright week</h2>
+      <p>From Bergen's seven mountains to Preikestolen's 604-metre cliff and a flat lakeside loop to finish — all comfortably within intermediate range.</p>
+    </div>
+    <div class="hike-grid" id="hike-grid"></div>
+  </div>
+</section>
+
+<!-- ============================ BUDGET ============================ -->
+<section class="panel" data-screen-label="Budget">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Estimated budget</div>
+      <h2>Per day, for two</h2>
+      <p>Mid-range, excluding flights and rail passes. Skipping the rental car keeps this well below a fjord-driving itinerary.</p>
+    </div>
+    <div class="budget-grid">
+      <table class="btable reveal">
+        <thead>
+          <tr><th>Category</th><th>Low (USD)</th><th>High (USD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cat">Accommodation · 2 people</td><td>$110</td><td>$190</td></tr>
+          <tr><td class="cat">Meals &amp; drinks</td><td>$70</td><td>$120</td></tr>
+          <tr><td class="cat">Transport · ferry + trains, amortized</td><td>$40</td><td>$70</td></tr>
+          <tr><td class="cat">Activities &amp; entry fees</td><td>$10</td><td>$40</td></tr>
+          <tr class="total"><td>Total per day</td><td class="big">$230</td><td class="big">$420</td></tr>
+        </tbody>
+      </table>
+      <div class="bnote reveal">
+        <h4>What drives the cost</h4>
+        <p>The two main transit costs are the <b>Stavanger–Oslo train</b> (~$40–70pp) and the <b>Oslo–Gothenburg train</b> (~$30–50pp). Booking all legs together makes a <b>Eurail Scandinavia Pass</b> (4 travel days) worth comparing. Bergen fills up fast in June — book accommodation as early as possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CHECKLIST / FOOTER ============================ -->
+<footer class="foot" data-screen-label="Booking checklist">
+  <div class="wrap">
+    <div class="eyebrow">Before you go</div>
+    <h2>Pre-trip booking checklist</h2>
+    <div class="check-grid" id="check-grid"></div>
+
+    <div class="foot-end">
+      <div class="sig">Bergen to Gothenburg — one of the great Scandinavian journeys. Enjoy every mile.</div>
+      <div class="meta">June 10 – 17, 2026 · 8 days / 7 nights · Norway → Sweden</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- DATA ---------------- */
+const SEGMENTS = [
+  {
+    place:"Bergen", country:"Norway", nights:"Nights 1–2",
+    days:[
+      {
+        no:"01", weekday:"Tue · Jun 10", title:"Arrive Bergen", pin:{t:"Arrive",c:""},
+        rows:[
+          ["Afternoon","Arrive <b>Bergen Airport (BGO)</b>. Airport bus to the city centre (~25 min). Check in."],
+          ["Late aft.","Walk the UNESCO <b>Bryggen wharf</b> — colourful 14th-century wooden warehouses along the old harbour."],
+          ["Evening","<b>Fløibanen funicular</b> up to Mount Fløyen (320m) for panoramic views; optional gentle walk on top."]
+        ],
+        dine:"Bryggeloftet (traditional, on the wharf) · or Pingvinen (locals' comfort-food pub)",
+        stay:"Bergen centre — Zander K, Scandic Ørnen, or Citybox"
+      },
+      {
+        no:"02", weekday:"Wed · Jun 11", title:"Bergen — Mountain hiking", pin:{t:"Hike",c:"hike"},
+        rows:[
+          ["Morning","Hike one of Bergen's <b>Seven Mountains</b>. <b>A — Mount Ulriken (642m):</b> cable car up, ridge back to Fløyen, ~4–5h. <b>B — Fløyen–Rundemanen loop (568m):</b> forest trails, ~3–4h, quieter."],
+          ["Afternoon","Back to town. <b>Fisketorget</b> fish market for fresh shrimp; browse Bryggen's artisan shops."],
+          ["Evening","Pack for the ferry south. Bergen is a UNESCO City of Gastronomy — treat yourselves."]
+        ],
+        dine:"JADA street-food hall · Boccone (Italian wine cellar) · or splurge at Lysverket",
+        stay:"Bergen — same hotel as Day 1"
+      }
+    ]
+  },
+  {
+    transit:{mode:"⛴ Ferry", text:"Bergen → Stavanger · Fjord Line", dur:"~5.5h"}
+  },
+  {
+    place:"Stavanger", country:"Norway", nights:"Nights 3–4",
+    days:[
+      {
+        no:"03", weekday:"Thu · Jun 12", title:"Bergen → Stavanger", pin:{t:"Ferry day",c:"move"},
+        rows:[
+          ["Morning","Free morning — KODE art museums, the Nordnes peninsula, or a short walk to Sandviken."],
+          ["Midday","Check out; walk to <b>Strandkaiterminalen</b> ferry terminal (15 min from Bryggen)."],
+          ["~14:00","Board the <b>Fjord Line ferry</b>. Enjoy the 5.5-hour coastal sailing — grab a window seat or head out on deck."],
+          ["~19:30","Arrive Stavanger. Check in; stroll the harbour (Skagenkaien) to get your bearings."]
+        ],
+        dine:"Nærbø (fresh seafood) · or Baren og Bryggen (relaxed harbourfront)",
+        stay:"Stavanger — Radisson Blu Atlantic, Citybox, or Skansen"
+      },
+      {
+        no:"04", weekday:"Fri · Jun 13", title:"Preikestolen — Pulpit Rock", pin:{t:"Major hike",c:"hike"},
+        rows:[
+          ["Early AM","<b>Kolumbus express boat</b> Stavanger → Tau (25 min), then shuttle to Preikestolen Base Camp. First boats ~08:00."],
+          ["09:00–10:00","Begin the hike — 4 km to the summit, 500 m gain, alternating steep rock and open plateau."],
+          ["12:00–13:00","Reach <b>Preikestolen</b> — the iconic 604 m cliff jutting 25 m over the Lysefjord. Sit right on the edge (no fence — exhilarating)."],
+          ["Afternoon","Return hike (~2h), shuttle + ferry back. Explore <b>Gamle Stavanger</b> — best-preserved wooden-house district in Northern Europe."]
+        ],
+        dine:"Fisketorget Stavanger (fish market) · or Renaa Matbørs (Nordic)",
+        stay:"Stavanger — same hotel as Day 3"
+      }
+    ]
+  },
+  {
+    transit:{mode:"🚆 Train", text:"Stavanger → Oslo · Sørlandet Line", dur:"~7.5–8h"}
+  },
+  {
+    place:"Oslo", country:"Norway", nights:"Nights 5–6",
+    days:[
+      {
+        no:"05", weekday:"Sat · Jun 14", title:"Stavanger → Oslo", pin:{t:"Train day",c:"move"},
+        rows:[
+          ["~07:30","Board the <b>Sørlandet Line</b> to Oslo (~7.5–8h) — coastal heathland, pine forest and small southern towns via Kristiansand & Drammen. Pack lunch."],
+          ["15:00–16:00","Arrive <b>Oslo Central (Oslo S)</b>. Check in near the station or in Grünerløkka."],
+          ["Afternoon","Shake out the legs on the <b>Akerselva river trail</b> through Grünerløkka — flat, ~25 min from the station."],
+          ["Evening","<b>Opera House &amp; Barcode</b> waterfront — walk across the opera-house roof."]
+        ],
+        dine:"Mathallen Oslo — indoor food hall in Vulkan, excellent Nordic choice",
+        stay:"Oslo — Citybox, Amerikalinjen (1920s shipping office), or Scandic Vulkan"
+      },
+      {
+        no:"06", weekday:"Sun · Jun 15", title:"Oslo — Nordmarka forest", pin:{t:"Hike",c:"hike"},
+        rows:[
+          ["Morning","T-bane Line 1 to <b>Frognerseteren</b> (~30 min) — gateway to the Nordmarka forest."],
+          ["~09:30","<b>Vettakollen ridge</b> to the 454 m summit for the best view over Oslo & the fjord (~2h round trip). Extend via Tryvannstua cabin to Ullevålseter — legendary waffles (~4–5h loop)."],
+          ["Early aft.","Back by T-bane. <b>Vigeland Sculpture Park</b> — the world's largest single-artist sculpture park. Free."],
+          ["Afternoon","<b>Aker Brygge</b> waterfront; ferry to Bygdøy for the <b>Viking Ship Museum</b> (book ahead)."]
+        ],
+        dine:"Grünerløkka — Territoriet (natural wine bar) · Tim Wendelboe coffee",
+        stay:"Oslo — same hotel"
+      }
+    ]
+  },
+  {
+    transit:{mode:"🚆 Train", text:"Oslo → Gothenburg · via Halden (NO→SE)", dur:"~4h 40m"}
+  },
+  {
+    place:"Gothenburg", country:"Sweden", nights:"Night 7",
+    days:[
+      {
+        no:"07", weekday:"Mon · Jun 16", title:"Oslo → Gothenburg", pin:{t:"Cross border",c:"move"},
+        rows:[
+          ["Morning","Final Oslo walk — <b>Karl Johans Gate</b> to the Royal Palace, or <b>Akershus Fortress</b> in morning light (free)."],
+          ["11:00–12:00","Board the train Oslo → Gothenburg (~4h 40m), crossing into Sweden via Halden along the west coast."],
+          ["15:40–16:30","Arrive <b>Göteborg C</b>. Check in — the old centre is fully walkable. Explore the <b>Haga</b> district; Swedish fika is mandatory."],
+          ["Evening","<b>Avenyn</b> boulevard to Götaplatsen & the Poseidon fountain; dinner near Feskekôrka, the fish church."]
+        ],
+        dine:"Restaurang Gabriel (inside Feskekôrka) · or Smaka (Swedish husmanskost)",
+        stay:"Gothenburg — Avalon, Clarion Hotel Post (1920s post office), or Citybox"
+      },
+      {
+        no:"08", weekday:"Tue · Jun 17", title:"Final morning & depart", pin:{t:"Depart",c:""},
+        rows:[
+          ["Early AM","Morning walk in <b>Delsjöområdet</b> nature reserve — the Delsjön lake loop (~6 km, flat, swimming spots). Easy tram from the centre."],
+          ["Midday","Check out; final fika — kanelbullar &amp; coffee in Haga."],
+          ["Afternoon","<b>Flygbussarna</b> airport bus to <b>Landvetter (GOT)</b>, ~20 min. Fly home with two countries' stamps and very happy legs."]
+        ],
+        dine:"Optional: morning ferry to Brännö / Styrsö in the Southern Archipelago if your flight is late",
+        stay:"— Departure day"
+      }
+    ]
+  }
+];
+
+const HIKES = [
+  {no:"Hike 01", name:"Ulriken / Rundemanen", loc:"Bergen · Day 2", stats:[["10–12 km","Distance"],["550–640 m","Elevation"],["3–5 hrs","Duration"]], note:"Bergen's Seven Mountains — sweeping city and fjord views. Cable car up Ulriken or a quieter forest loop."},
+  {no:"Hike 02", name:"Preikestolen — Pulpit Rock", loc:"Stavanger · Day 4", stats:[["8 km","Round-trip"],["500 m","Elevation"],["4–6 hrs","Duration"]], note:"June is ideal: snow-free, wildflowers, lighter crowds. No guide needed — a half-day counterpoint to Trolltunga's intensity."},
+  {no:"Hike 03", name:"Vettakollen + Nordmarka", loc:"Oslo · Day 6", stats:[["8–12 km","Distance"],["350 m","Elevation"],["3–5 hrs","Duration"]], note:"Metro-access forest trails to a 454 m ridge over the Oslofjord. Well-marked and completely free to use."},
+  {no:"Hike 04", name:"Delsjön Lake Loop", loc:"Gothenburg · Day 8", stats:[["~6 km","Distance"],["Flat","Elevation"],["1.5–2 hrs","Duration"]], note:"An easy lakeside loop before the airport — reservoir trails with excellent swimming spots in June."}
+];
+
+const CHECKLIST = [
+  ["Flights","Bergen (BGO) in → Gothenburg (GOT) out — book early for June."],
+  ["Bergen hotels · Nights 1–2","Book first; Bergen fills up fast in June."],
+  ["Fjord Line ferry","fjordline.com — ~14:00 departure, Day 3."],
+  ["Stavanger hotel · Nights 3–4","Two nights, pre/post Preikestolen."],
+  ["Stavanger → Oslo train","vy.no — early departure ~07:30, Day 5."],
+  ["Oslo hotel · Nights 5–6","Two nights in Oslo."],
+  ["Oslo → Gothenburg train","vy.no or sj.se — morning departure, Day 7."],
+  ["Gothenburg hotel · Night 7","One night before departure."],
+  ["Preikestolen ferry + bus","Kolumbus ferry Stavanger–Tau + shuttle — check kolumbus.no."],
+  ["Viking Ship Museum, Oslo","Book ahead at nasjonalmuseet.no — new building, popular."]
+];
+
+/* ---------------- RENDER ---------------- */
+function dayHTML(d){
+  const pin = d.pin && d.pin.t ? `<span class="pin ${d.pin.c}">${d.pin.t}</span>` : "";
+  const rows = d.rows.map(r=>`<div class="when">${r[0]}</div><div class="what">${r[1]}</div>`).join("");
+  const meta = [];
+  if(d.dine) meta.push(`<span class="chip dine"><span class="lab">Dinner</span>${d.dine}</span>`);
+  if(d.stay) meta.push(`<span class="chip stay"><span class="lab">Stay</span>${d.stay}</span>`);
+  return `<div class="day reveal">
+    <div class="day-top">
+      <div class="day-no">${d.no}<small>${d.weekday}</small></div>
+      <div class="day-title">${d.title}${pin}</div>
+    </div>
+    <div class="rows">${rows}</div>
+    <div class="day-meta">${meta.join("")}</div>
+  </div>`;
+}
+
+function segHTML(s){
+  if(s.transit){
+    return `<div class="transit reveal"><span class="ico"></span>
+      <div class="transit-card"><span class="dur">${s.transit.dur}</span><div><b>${s.transit.mode}</b> · ${s.transit.text}</div></div>
+    </div>`;
+  }
+  return `<div class="seg">
+    <span class="seg-marker"></span>
+    <div class="seg-head reveal">
+      <span class="place">${s.place}</span>
+      <span class="country">${s.country}</span>
+      <span class="nights">${s.nights}</span>
+    </div>
+    ${s.days.map(dayHTML).join("")}
+  </div>`;
+}
+
+document.getElementById("tl-inner").innerHTML = SEGMENTS.map(segHTML).join("");
+
+document.getElementById("hike-grid").innerHTML = HIKES.map(h=>`
+  <div class="hike reveal">
+    <div class="hno">${h.no}</div>
+    <h3>${h.name}</h3>
+    <div class="loc">${h.loc}</div>
+    <div class="stats">${h.stats.map(st=>`<div class="stat"><div class="n">${st[0]}</div><div class="l">${st[1]}</div></div>`).join("")}</div>
+    <div class="note">${h.note}</div>
+  </div>`).join("");
+
+document.getElementById("check-grid").innerHTML = CHECKLIST.map(c=>`
+  <div class="check reveal"><span class="box"></span><div class="ct"><b>${c[0]}</b> — <span>${c[1]}</span></div></div>`).join("");
+
+/* ---------------- REVEAL ---------------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }});
+},{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
